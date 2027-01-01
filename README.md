@@ -1,41 +1,62 @@
-# Field Team Performance & Account Tracker
+# Medical Field Team Tracker: Doctor Segmentation, Visit Plans & Target Dashboard
 
-**Excel / Google Sheets | 2021 | Built for a pharmaceutical field sales team**
+**Excel / Google Sheets | 2021 | Pharmaceutical field sales team**
 
-> This repository is a demo rebuilt with made-up sample data. It shows the design and logic of the real project; no client or employer data is included.
+One shared tracker that shows a team lead, at a glance, which doctors each rep covers, how many planned visits were done, pharmacy stock, and how each rep is doing against target.
 
-## The problem
-A medical field team tracked doctors, visits and pharmacy stock in separate personal files. The team lead could not see, in one place, who covered which doctors, how many planned visits were done, or how each rep was doing against target.
+> **Note:** This is a demo rebuilt with made-up data. It shows how the real system was designed and built; no client or employer data is included.
 
-## What the tracker does
-- Segments doctors into **A, B, C and D** classes and sets a monthly visit target for each class (A = 4 visits, D = 1).
-- Holds each rep's **weekly and monthly visit plan** and marks which visits were done.
-- Maps each product to its **main competitors**.
-- Tracks **pharmacy stock**: opening stock, received, sold and closing stock, with low stock highlighted.
-- Rolls everything up into a **team dashboard**: visit coverage and target achievement per rep and for the whole team.
+## The problem it solved
 
-## Sheet structure
-| Tab | Purpose |
+- Each medical rep kept doctors, visits and pharmacy stock in a separate personal file.
+- The team lead could not see coverage or target achievement for the whole team in one place.
+- Doctors were not grouped by importance, so visit effort was not planned by priority.
+
+## What's inside
+
+| Tab / File | What it holds |
 |---|---|
-| Team_Dashboard | Coverage % and achievement % per rep and team total |
+| Team_Dashboard | Visit coverage % and target achievement % per rep and team total |
 | Doctors | Doctor list with specialty, area, rep and A-D segment |
 | Visit_Plan | Planned and done visits by week |
-| Products_Competitors | Product-to-competitor mapping |
-| Pharmacy_Stock | Stock movement per pharmacy and product |
+| Products_Competitors | Each product and its main competitors |
+| Pharmacy_Stock | Opening, received, sold and closing stock per pharmacy |
 | Targets | Monthly unit targets per rep and product |
 
+## How I built it
+
+| Step | What I did | Tools |
+|---|---|---|
+| 1 | Built one doctor list and classed every doctor A, B, C or D by importance | Excel / Google Sheets |
+| 2 | Set a monthly visit target for each class (A = 4 visits, D = 1) with a formula | IF |
+| 3 | Built the weekly visit plan so each rep marks planned and done visits | Data tables, VLOOKUP |
+| 4 | Mapped every product to its main competitors | Lookup table |
+| 5 | Tracked pharmacy stock: opening + received - sold = closing, with low stock in red | Formulas, conditional formatting |
+| 6 | Built a team dashboard that totals visits, coverage and target achievement per rep | SUMIF, COUNTIF, conditional formatting |
+
+## Result
+
+- The team lead sees coverage and achievement for every rep on one page.
+- Reps under 80% of target show in red and reps at 100%+ in green.
+- Low pharmacy stock is flagged before it runs out.
+
 ## Key formulas
+
 ```
 Visit target by segment   =IF(F2="A",4,IF(F2="B",3,IF(F2="C",2,1)))
-Segment lookup            =VLOOKUP(C2,Doctors!$A:$F,6,FALSE)
 Closing stock             =D2+E2-F2
 Visits done per rep       =SUMIF(Visit_Plan!B:B,A2,Visit_Plan!G:G)
 Target achievement %      =IF(F2=0,0,G2/F2)
 ```
-Conditional formatting highlights achievement under 80% in red and 100%+ in green, and closing stock under 5 units in red.
 
-## Sample file
-[`sample/field_team_tracker_sample.xlsx`](sample/field_team_tracker_sample.xlsx): 4 reps, 40 doctors, 3 products, 8 pharmacies.
+## Tools used
+
+Microsoft Excel, Google Sheets, VLOOKUP, SUMIF / COUNTIF, Conditional formatting
+
+## Try the sample
+
+Download [`sample/field_team_tracker_sample.xlsx`](sample/field_team_tracker_sample.xlsx): 4 reps, 40 doctors, 3 products, 8 pharmacies.
 
 ## Skill this project added
-My first team-wide tracker: segmentation logic, lookups across tabs and a consolidated dashboard in Excel and Google Sheets.
+
+My first team-wide tracker: segmentation logic, lookups across tabs and one consolidated dashboard.
