@@ -14,8 +14,7 @@ One shared tracker that shows a team lead, at a glance, which doctors each rep c
 ### Real project vs this demo
 
 - **Real project (HR Pharma):** a team tracker used by 6 to 10 medical reps across a network of 150+ medical facilities, with 92% customer satisfaction.
-- **This demo:** 4 made-up reps, 40 doctors, 3 products and 8 pharmacies.
-
+- **This demo:** 10 made-up reps, 100 doctors, 10 products and 20 pharmacies, with 278 planned visits and 100 target lines.
 
 ### Project details
 
@@ -29,21 +28,56 @@ One shared tracker that shows a team lead, at a glance, which doctors each rep c
 
 ## Contents
 
-[Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
+[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
 
-## The problem it solved
+## The problem
 
-- Each medical rep kept doctors, visits and pharmacy stock in a separate personal file.
-- The team lead could not see coverage or target achievement for the whole team in one place.
-- Doctors were not grouped by importance, so visit effort was not planned by priority.
+Six to ten medical reps covering a network of 150+ medical facilities in Suez and Port Said each kept doctors, visits and pharmacy stock in their own files. The team lead had no single view of who was covered, which doctors mattered most, or whether the team would reach its monthly target.
 
-## Before and after
+## Questions this project answers
 
-| Before | After |
-|---|---|
-| Each rep's data sat in a personal file. | One shared tracker for the whole team. |
-| No view of team coverage or target achievement. | Coverage and achievement per rep on one page. |
-| Visits not planned by doctor importance. | Visit targets set by A-D doctor class. |
+1. Which doctors matter most, and how often should each one be visited?
+2. Did each rep actually make the visits that were planned?
+3. Which pharmacies are about to run out of our products?
+4. Is each rep on track for the monthly unit target, and who needs support?
+5. How does the whole team look on one page?
+
+## How each question is answered
+
+### 1. Which doctors matter most, and how often should each one be visited?
+
+Every doctor is classed A, B, C or D by importance, and the monthly visit target follows the class by formula: A = 4 visits, B = 3, C = 2, D = 1. Effort goes to the doctors who matter most instead of the easiest ones to reach.
+
+- **This demo:** 100 doctors in 10 specialties and 10 areas, classed 30 A, 28 B, 32 C and 10 D.
+- **Where in the sheet:** `Doctors`
+
+### 2. Did each rep actually make the visits that were planned?
+
+The weekly visit plan records every planned visit, the product discussed and whether it was done. The dashboard turns this into a coverage % per rep.
+
+- **This demo:** 217 of 278 planned visits done, 78% coverage, ranging from 68% to 88% by rep.
+- **Where in the sheet:** `Visit_Plan` · `Team_Dashboard`
+
+### 3. Which pharmacies are about to run out of our products?
+
+Closing stock is worked out as opening + received - sold for every pharmacy and product, and any closing stock under 5 units is highlighted so the rep acts before the shelf is empty.
+
+- **This demo:** 100 stock lines across 20 pharmacies, 17 of them flagged as low.
+- **Where in the sheet:** `Pharmacy_Stock`
+
+### 4. Is each rep on track for the monthly unit target, and who needs support?
+
+Sold units are compared with the monthly target per rep, and any rep under 80% is highlighted for follow-up.
+
+- **This demo:** 2,365 of 3,060 target units sold (77%), with 6 of 10 reps under 80%.
+- **Where in the sheet:** `Targets` · `Team_Dashboard`
+
+### 5. How does the whole team look on one page?
+
+One dashboard row per rep, plus a team total: doctors, planned and done visits, coverage %, target units, sold units and achievement %.
+
+- **Real project:** the tracker was used by 6 to 10 reps across 150+ medical facilities, with 92% customer satisfaction.
+- **Where in the sheet:** `Team_Dashboard`
 
 ## How it works
 
@@ -123,12 +157,6 @@ Per rep: doctors, planned and done visits, visit coverage %, target and sold uni
 | **5** | Tracked pharmacy stock: opening + received - sold = closing, with low stock in red | Formulas, conditional formatting |
 | **6** | Built a team dashboard that totals visits, coverage and target achievement per rep | SUMIF, COUNTIF, conditional formatting |
 
-## Outcome
-
-- The team lead sees coverage and achievement for every rep on one page.
-- Reps under 80% of target show in red and reps at 100%+ in green.
-- Low pharmacy stock is flagged before it runs out.
-
 ## Key formulas
 
 ```
@@ -144,7 +172,11 @@ Target achievement %      =IF(F2=0,0,G2/F2)
 
 ## Try the sample
 
-Download [`sample/field_team_tracker_sample.xlsx`](sample/field_team_tracker_sample.xlsx): 4 reps, 40 doctors, 3 products, 8 pharmacies.
+Download [`sample/field_team_tracker_sample.xlsx`](sample/field_team_tracker_sample.xlsx): 10 reps, 100 doctors, 10 products, 20 pharmacies and 278 planned visits.
+
+## Keywords
+
+`medical rep tracker` · `pharma field force` · `sales territory management` · `doctor segmentation` · `visit plan` · `call planning` · `KPI dashboard` · `target vs achievement` · `pharmacy stock` · `Excel` · `Google Sheets`
 
 ## Skill this project added
 
