@@ -13,7 +13,7 @@ One shared tracker that shows a team lead, at a glance, which doctors each rep c
 
 ### Real project vs this demo
 
-- **Real project (HR Pharma):** a team tracker across a network of 150+ medical facilities, with 92% customer satisfaction.
+- **Real project (HR Pharma):** a team tracker used by 6 to 10 medical reps across a network of 150+ medical facilities, with 92% customer satisfaction.
 - **This demo:** 4 made-up reps, 40 doctors, 3 products and 8 pharmacies.
 
 
@@ -21,7 +21,7 @@ One shared tracker that shows a team lead, at a glance, which doctors each rep c
 
 | | |
 |---|---|
-| **Role** | Built the tracker as a Senior Medical Representative leading the team across Suez and Port Said |
+| **Role** | Built the tracker as a Senior Medical Representative leading a team of 6 to 10 reps across Suez and Port Said |
 | **Company** | HR Pharma, a pharmaceutical company with a multi-product portfolio |
 | **Timeline** | Closed in April 2021 (the date is when the last task was done) |
 | **What it covers** | A-D doctor segmentation, product and competitor mapping, weekly and monthly visit plans, pharmacy stock and balances, and one team target dashboard |
