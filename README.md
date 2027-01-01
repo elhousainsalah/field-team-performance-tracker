@@ -13,7 +13,7 @@ One shared tracker that shows a team lead, at a glance, which doctors each rep c
 
 ## Contents
 
-[Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
+[Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
 
 ## The problem it solved
 
@@ -43,18 +43,58 @@ flowchart LR
 
 | Tab / File | What it holds |
 |---|---|
-| Team_Dashboard | Visit coverage % and target achievement % per rep and team total |
 | Doctors | Doctor list with specialty, area, rep and A-D segment |
-| Visit_Plan | Planned and done visits by week |
 | Products_Competitors | Each product and its main competitors |
+| Visit_Plan | Planned and done visits by week |
 | Pharmacy_Stock | Opening, received, sold and closing stock per pharmacy |
 | Targets | Monthly unit targets per rep and product |
+| Team_Dashboard | Visit coverage % and target achievement % per rep and team total |
 
 ## Preview
 
 **Team dashboard: coverage and target achievement per rep**
 
 <img src="assets/dashboard.png" alt="Team dashboard: coverage and target achievement per rep" width="100%">
+
+## Walkthrough: every tab in order
+
+The same order the work is done in. All data is made up.
+
+**1. Doctors**
+
+The doctor list with specialty, area, rep and segment (A to D), each as a coloured dropdown, plus the monthly visit target.
+
+<img src="assets/walkthrough/01-doctors.png" alt="1. Doctors" width="100%">
+
+**2. Products and competitors**
+
+Each product with its class and its main competitors.
+
+<img src="assets/walkthrough/02-products-competitors.png" alt="2. Products and competitors" width="100%">
+
+**3. Visit plan**
+
+The weekly plan: which rep visits which doctor, which product is discussed, and whether the visit was done.
+
+<img src="assets/walkthrough/03-visit-plan.png" alt="3. Visit plan" width="100%">
+
+**4. Pharmacy stock**
+
+Opening stock, received, sold and closing stock per pharmacy and product. Low closing stock is highlighted.
+
+<img src="assets/walkthrough/04-pharmacy-stock.png" alt="4. Pharmacy stock" width="100%">
+
+**5. Targets**
+
+Monthly unit targets per rep and product.
+
+<img src="assets/walkthrough/05-targets.png" alt="5. Targets" width="100%">
+
+**6. Team dashboard**
+
+Per rep: doctors, planned and done visits, visit coverage %, target and sold units, and achievement %.
+
+<img src="assets/walkthrough/06-team-dashboard.png" alt="6. Team dashboard" width="100%">
 
 ## How I built it
 
