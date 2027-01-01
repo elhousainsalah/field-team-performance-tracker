@@ -23,7 +23,7 @@ One shared tracker that shows a team lead, at a glance, which doctors each rep c
 |---|---|
 | **Role** | Built the tracker as a Senior Medical Representative leading the team across Suez and Port Said |
 | **Company** | HR Pharma, a pharmaceutical company with a multi-product portfolio |
-| **Timeline** | April 2021 |
+| **Timeline** | Closed in April 2021 (the date is when the last task was done) |
 | **What it covers** | A-D doctor segmentation, product and competitor mapping, weekly and monthly visit plans, pharmacy stock and balances, and one team target dashboard |
 | **Results** | Used across a network of 150+ medical facilities, with 92% customer satisfaction |
 
