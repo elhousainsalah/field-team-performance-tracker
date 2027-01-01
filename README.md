@@ -11,6 +11,11 @@ One shared tracker that shows a team lead, at a glance, which doctors each rep c
 > [!NOTE]
 > This is a demo rebuilt with **made-up data**. It shows how the real system was designed and built; no client or employer data is included.
 
+### Real project vs this demo
+
+- **Real project (HR Pharma):** a team tracker across a network of 150+ medical facilities, with 92% customer satisfaction.
+- **This demo:** 4 made-up reps, 40 doctors, 3 products and 8 pharmacies.
+
 ## Contents
 
 [Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
