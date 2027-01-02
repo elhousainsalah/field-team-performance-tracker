@@ -11,6 +11,9 @@ One shared tracker that shows a team lead, at a glance, which doctors each rep c
 > [!NOTE]
 > This is a demo rebuilt with **made-up data**. It shows how the real system was designed and built; no client or employer data is included.
 
+> [!TIP]
+> **Live dashboards:** [Sample dashboard](https://elhousainsalah.github.io/p/field-team/) · [Try it yourself](https://elhousainsalah.github.io/p/field-team/try.html) · [Google Sheet](https://docs.google.com/spreadsheets/d/1kjSKu6em6e4x7TVCs95BhkFz6Bk_dXGUgEfuOvI0Lew/edit?usp=sharing) · [Make your own copy](https://docs.google.com/spreadsheets/d/1kjSKu6em6e4x7TVCs95BhkFz6Bk_dXGUgEfuOvI0Lew/copy)
+
 ### Real project vs this demo
 
 - **Real project (HR Pharma):** a team tracker used by 6 to 10 medical reps across a network of 150+ medical facilities, with 92% customer satisfaction.
@@ -28,7 +31,7 @@ One shared tracker that shows a team lead, at a glance, which doctors each rep c
 
 ## Contents
 
-[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
+[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [All formulas](#all-formulas) · [Try it](#try-it-yourself) · [Data](#data) · [Limits](#limits) · [What I learned](#what-i-learned)
 
 ## The problem
 
@@ -157,28 +160,62 @@ Per rep: doctors, planned and done visits, visit coverage %, target and sold uni
 | **5** | Tracked pharmacy stock: opening + received - sold = closing, with low stock in red | Formulas, conditional formatting |
 | **6** | Built a team dashboard that totals visits, coverage and target achievement per rep | SUMIF, COUNTIF, conditional formatting |
 
-## Key formulas
+## All formulas
 
-```
-Visit target by segment   =IF(F2="A",4,IF(F2="B",3,IF(F2="C",2,1)))
-Closing stock             =D2+E2-F2
-Visits done per rep       =SUMIF(Visit_Plan!B:B,A2,Visit_Plan!G:G)
-Target achievement %      =IF(F2=0,0,G2/F2)
-```
+Every formula in the sheet, in tab order. The same list is in the sheet's `Formulas` tab.
+
+| # | Tab | Column | Header | Formula | What it does |
+|:---:|---|:---:|---|---|---|
+| 1 | Doctors | G | Monthly Visit Target | `=IF(F2="A",4,IF(F2="B",3,IF(F2="C",2,1)))` | Sets the monthly visits from the doctor class: A = 4, B = 3, C = 2, D = 1. |
+| 2 | Visit_Plan | D | Segment | `=VLOOKUP(C2,Doctors!$A:$F,6,FALSE)` | Brings the doctor class from the Doctors tab by Doctor ID. |
+| 3 | Pharmacy_Stock | G | Closing Stock | `=D2+E2-F2` | Opening stock + received - sold. Under 5 units is highlighted. |
+| 4 | Team_Dashboard | B | Doctors | `=COUNTIF(Doctors!E:E,A2)` | Counts the doctors assigned to the rep. |
+| 5 | Team_Dashboard | C | Planned Visits | `=SUMIF(Visit_Plan!B:B,A2,Visit_Plan!F:F)` | Adds the rep's planned visits from the visit plan. |
+| 6 | Team_Dashboard | D | Done Visits | `=SUMIF(Visit_Plan!B:B,A2,Visit_Plan!G:G)` | Adds the rep's visits marked as done. |
+| 7 | Team_Dashboard | E | Visit Coverage % | `=IF(C2=0,0,D2/C2)` | Done visits / planned visits, safe when nothing is planned. |
+| 8 | Team_Dashboard | F | Target Units | `=SUMIF(Targets!A:A,A2,Targets!C:C)` | Adds the rep's monthly unit targets. |
+| 9 | Team_Dashboard | G | Sold Units | `=SUMIF(Pharmacy_Stock!B:B,A2,Pharmacy_Stock!F:F)` | Adds the units sold through the rep's pharmacies. |
+| 10 | Team_Dashboard | H | Achievement % | `=IF(F2=0,0,G2/F2)` | Sold units / target units. Under 80% is highlighted. |
+| 11 | Team_Dashboard | Totals row | Totals | `=SUM(B2:B11)` | Team total for each column. |
 
 ## Tools used
 
 `Microsoft Excel` · `Google Sheets` · `VLOOKUP` · `SUMIF / COUNTIF` · `Conditional formatting`
 
-## Try the sample
+## Try it yourself
 
-Download [`sample/field_team_tracker_sample.xlsx`](sample/field_team_tracker_sample.xlsx): 10 reps, 100 doctors, 10 products, 20 pharmacies and 278 planned visits.
+| | Link |
+|---|---|
+| Sample dashboard, with filters | [Open](https://elhousainsalah.github.io/p/field-team/) |
+| Try it yourself: change the rules or edit the data and everything recalculates | [Open](https://elhousainsalah.github.io/p/field-team/try.html) |
+| The Google Sheet, view only | [Open](https://docs.google.com/spreadsheets/d/1kjSKu6em6e4x7TVCs95BhkFz6Bk_dXGUgEfuOvI0Lew/edit?usp=sharing) |
+| Your own editable copy of the sheet | [Make a copy](https://docs.google.com/spreadsheets/d/1kjSKu6em6e4x7TVCs95BhkFz6Bk_dXGUgEfuOvI0Lew/copy) |
+| The sample as an Excel file | [Download](https://github.com/elhousainsalah/field-team-performance-tracker/raw/main/sample/field_team_tracker_sample.xlsx) |
+
+## Data
+
+All data in this project is **made up for the demo**. No client or employer data is included.
+
+| Tab | What it holds |
+|---|---|
+| `Doctors` | 100 doctors in classes A to D |
+| `Products_Competitors` | 10 products with their competitors |
+| `Visit_Plan` | 278 planned visits for the month |
+| `Pharmacy_Stock` | 100 pharmacy stock counts |
+| `Targets` | 100 monthly unit targets |
+| `Team_Dashboard` | 10 reps with coverage and achievement, plus a total |
+
+## Limits
+
+- Sold units come from pharmacy stock counts, so they show what left the pharmacy, not the rep's own orders.
+- Visit targets follow the doctor class. Moving a doctor to another class changes the plan.
+- It covers one month. Comparing months needs a copy per month.
 
 ## Keywords
 
 `medical rep tracker` · `pharma field force` · `sales territory management` · `doctor segmentation` · `visit plan` · `call planning` · `KPI dashboard` · `target vs achievement` · `pharmacy stock` · `Excel` · `Google Sheets`
 
-## Skill this project added
+## What I learned
 
 My first team-wide tracker: segmentation logic, lookups across tabs and one consolidated dashboard.
 
